@@ -1,0 +1,51 @@
+<!-- ogp.png の元データ。作り直すときは 1200x630 のビューポートでこのページを撮影して ../ogp.png に上書きする。_ で始まるフォルダは GitHub Pages（Jekyll）で配信されない -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=DM+Mono:wght@300;400&display=block" rel="stylesheet">
+<style>
+  :root { --gold: #C9A84C; --gold-dim: #8a6e2f; --bg: #080808; --text: #e8e0d0; --text-dim: #9a8f7c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body { background: radial-gradient(ellipse at 78% 50%, #16130c 0%, var(--bg) 60%); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; position: relative; overflow: hidden; }
+  .frame { position: absolute; inset: 28px; border: 1px solid rgba(201,168,76,0.22); }
+  .geo { position: absolute; right: -60px; top: 50%; transform: translateY(-50%); width: 640px; height: 640px; opacity: 0.32; }
+  .content { position: absolute; left: 88px; top: 92px; width: 640px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 20px; color: var(--gold); letter-spacing: 6px; text-transform: uppercase; margin-bottom: 30px; }
+  .name { font-family: 'Noto Serif JP', serif; font-size: 112px; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 10px; }
+  .sub { font-family: 'Cormorant Garamond', serif; font-size: 76px; font-weight: 300; color: var(--gold); line-height: 1.05; margin-bottom: 36px; }
+  .desc { font-size: 26px; color: var(--text); line-height: 1.7; }
+  .desc span { color: var(--text-dim); font-size: 22px; }
+  .url { position: absolute; left: 88px; bottom: 64px; font-family: 'DM Mono', monospace; font-size: 22px; color: var(--gold); letter-spacing: 4px; display: flex; align-items: center; gap: 18px; }
+  .url::before { content: ''; width: 48px; height: 1px; background: var(--gold-dim); }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <svg class="geo" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="350" cy="350" r="320" stroke="#C9A84C" stroke-width="1.4"/>
+    <circle cx="350" cy="350" r="250" stroke="#C9A84C" stroke-width="1.1"/>
+    <circle cx="350" cy="350" r="180" stroke="#C9A84C" stroke-width="0.9"/>
+    <circle cx="350" cy="350" r="100" stroke="#C9A84C" stroke-width="0.8"/>
+    <line x1="350" y1="30" x2="350" y2="670" stroke="#C9A84C" stroke-width="0.7"/>
+    <line x1="30" y1="350" x2="670" y2="350" stroke="#C9A84C" stroke-width="0.7"/>
+    <line x1="124" y1="124" x2="576" y2="576" stroke="#C9A84C" stroke-width="0.7"/>
+    <line x1="576" y1="124" x2="124" y2="576" stroke="#C9A84C" stroke-width="0.7"/>
+    <line x1="90" y1="240" x2="610" y2="460" stroke="#C9A84C" stroke-width="0.6"/>
+    <line x1="610" y1="240" x2="90" y2="460" stroke="#C9A84C" stroke-width="0.6"/>
+    <line x1="240" y1="90" x2="460" y2="610" stroke="#C9A84C" stroke-width="0.6"/>
+    <line x1="460" y1="90" x2="240" y2="610" stroke="#C9A84C" stroke-width="0.6"/>
+    <polygon points="350,50 600,200 600,500 350,650 100,500 100,200" stroke="#C9A84C" stroke-width="0.9" fill="none"/>
+    <polygon points="350,650 100,200 600,200" stroke="#C9A84C" stroke-width="0.6" fill="none" opacity="0.7"/>
+    <polygon points="350,50 100,500 600,500" stroke="#C9A84C" stroke-width="0.6" fill="none" opacity="0.7"/>
+  </svg>
+  <div class="content">
+    <p class="tag">— Indie Developer</p>
+    <p class="name">とむ</p>
+    <p class="sub">Build &amp; Run</p>
+    <p class="desc">身近な「困った」を Web アプリにして、<br>本番で動かし続ける。<br><span>Cloudflare Workers を中心に、設計から運用まで一人で。</span></p>
+  </div>
+  <p class="url">tomu-ai.dev</p>
+</body>
+</html>
