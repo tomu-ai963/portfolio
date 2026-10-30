@@ -80,6 +80,12 @@
   .work-tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .work-tag { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold-dim); border: 1px solid rgba(201,168,76,0.2); padding: 4px 10px; letter-spacing: 1px; }
   .work-link { display: inline-block; margin-top: 16px; margin-right: 16px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold); letter-spacing: 2px; text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.3); cursor: none; }
+  .works-shelf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 28px 32px; border: 1px solid var(--border); background: var(--bg2); margin-bottom: 72px; }
+  .works-shelf p { font-size: 14px; color: var(--text-dim); line-height: 2; max-width: 560px; }
+  .works-shelf strong { color: var(--gold); font-weight: 400; }
+  .shelf-cta { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; transition: background 0.2s, color 0.2s; cursor: none; white-space: nowrap; }
+  .shelf-cta:hover { background: var(--gold); color: var(--bg); }
+  .shelf-cta::after { content: '→'; }
   .work-group { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--text); margin: 72px 0 8px; }
   .work-group:first-of-type { margin-top: 0; }
   .work-group-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 28px; }
@@ -120,6 +126,7 @@
     nav { padding: 20px 24px; }
     .nav-links { display: none; }
     #hero, section { padding-left: 24px; padding-right: 24px; }
+    .works-shelf { padding: 24px; }
     .hero-scroll { left: 24px; }
     .about-inner { grid-template-columns: 1fr; gap: 40px; }
     footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
@@ -133,6 +140,7 @@
   <a href="#hero" class="nav-logo">とむ</a>
   <ul class="nav-links">
     <li><a href="#works">Works</a></li>
+    <li><a href="https://tomu-select.tomu-ai.dev" target="_blank" rel="noopener">Apps ↗</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#about">About</a></li>
@@ -165,6 +173,11 @@
 </section>
 <section id="works">
   <p class="section-label">Works</p>
+
+  <div class="works-shelf">
+    <p>ここに載せきれない小さな道具や遊べるものも含めて、作ったアプリは <strong>tomu select</strong> に目的別の棚で並べています。無料のものは、そのまま使えます。</p>
+    <a href="https://tomu-select.tomu-ai.dev" target="_blank" rel="noopener" class="shelf-cta">Open tomu select</a>
+  </div>
 
   <h2 class="work-group">本番で動いているもの</h2>
   <p class="work-group-sub">いま実際に公開・稼働しているサービスです。</p>
