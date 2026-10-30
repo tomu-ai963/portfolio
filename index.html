@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>とむ | AI Engineer</title>
+<title>とむ | 個人開発者</title>
+<meta name="description" content="身近な「困った」を Web アプリにして、本番で動かし続けている個人開発者とむのポートフォリオ。Cloudflare Workers を中心に、設計から運用まで一人で。世界観サイトと AI 案内チャットの制作も受け付けています。">
+<link rel="canonical" href="https://tomu-ai.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomu-ai.dev/">
+<meta property="og:title" content="とむ | 個人開発者">
+<meta property="og:description" content="身近な「困った」を Web アプリにして、本番で動かし続けている個人開発者のポートフォリオ。">
+<meta property="og:locale" content="ja_JP">
+<!-- TODO: OGP 画像（1200×630）を用意したら og:image と twitter:card=summary_large_image を足す -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@tomu_ai_dev">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -66,6 +76,26 @@
   .work-desc { font-size: 13px; color: var(--text-dim); line-height: 1.9; margin-bottom: 20px; }
   .work-tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .work-tag { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold-dim); border: 1px solid rgba(201,168,76,0.2); padding: 4px 10px; letter-spacing: 1px; }
+  .work-link { display: inline-block; margin-top: 16px; margin-right: 16px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold); letter-spacing: 2px; text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.3); cursor: none; }
+  .work-group { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--text); margin: 72px 0 8px; }
+  .work-group:first-of-type { margin-top: 0; }
+  .work-group-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 28px; }
+  .tool-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; background: var(--border); border: 1px solid var(--border); list-style: none; }
+  .tool-item { background: var(--bg); padding: 20px 24px; }
+  .tool-item a { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text); text-decoration: none; letter-spacing: 1px; cursor: none; }
+  .tool-item a:hover { color: var(--gold); }
+  .tool-item p { font-size: 12px; color: var(--text-dim); line-height: 1.8; margin-top: 4px; }
+  #services { background: var(--bg2); }
+  .services-lead { font-size: 15px; color: var(--text-dim); line-height: 2.1; max-width: 720px; margin-bottom: 48px; }
+  .services-lead strong { color: var(--gold); font-weight: 400; }
+  #services .work-card { background: var(--bg2); }
+  #services .work-card:hover { background: var(--bg3); }
+  .price { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 16px; }
+  .price small { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--text-dim); margin-left: 4px; }
+  .services-note { font-size: 12px; color: var(--text-dim); line-height: 2; margin-top: 28px; }
+  /* 罫線はグリッドの背景ではなくセルごとに引く（件数が列数で割り切れないと、余ったマスに背景色が見えるため） */
+  .works-grid, .skills-grid, .tool-list { background: none; border: none; gap: 1px; }
+  .work-card, .skill-item, .tool-item { outline: 1px solid var(--border); }
   #about { background: var(--bg2); }
   .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
   .about-text { font-size: 15px; color: var(--text-dim); line-height: 2.2; }
@@ -99,8 +129,9 @@
 <nav id="nav">
   <a href="#hero" class="nav-logo">とむ</a>
   <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
     <li><a href="#works">Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -122,135 +153,186 @@
     <polygon points="350,50 600,200 600,500 350,650 100,500 100,200" stroke="#C9A84C" stroke-width="0.6" fill="none" opacity="0.5"/>
   </svg>
   <div class="hero-content">
-    <p class="hero-tag">— Freelance AI Engineer</p>
-    <h1 class="hero-name">とむ<span>AI × Code</span></h1>
-    <p class="hero-desc">AIをツールではなくインフラとして使う。<br>独学で積み上げた自動化・Bot・AIアプリの設計と実装。</p>
+    <p class="hero-tag">— Indie Developer</p>
+    <h1 class="hero-name">とむ<span>Build &amp; Run</span></h1>
+    <p class="hero-desc">身近な「困った」を Web アプリにして、本番で動かし続ける。<br>Cloudflare Workers を中心に、設計から運用まで一人で。</p>
     <a href="#works" class="hero-cta">View Works</a>
   </div>
   <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
 </section>
-<section id="skills">
-  <p class="section-label">Skills</p>
-  <div class="skills-grid">
-    <div class="skill-item"><p class="skill-name">Python</p><p class="skill-level">Bot / API / Automation</p></div>
-    <div class="skill-item"><p class="skill-name">OpenAI API</p><p class="skill-level">GPT Integration</p></div>
-    <div class="skill-item"><p class="skill-name">Dify</p><p class="skill-level">AI App Builder</p></div>
-    <div class="skill-item"><p class="skill-name">GitHub</p><p class="skill-level">Version Control / Pages</p></div>
-    <div class="skill-item"><p class="skill-name">SVG / HTML / CSS</p><p class="skill-level">Frontend / Design</p></div>
-    <div class="skill-item"><p class="skill-name">Go</p><p class="skill-level">Server / Webhook</p></div>
-    <div class="skill-item"><p class="skill-name">Termux</p><p class="skill-level">Android Dev Environment</p></div>
-    <div class="skill-item"><p class="skill-name">Flask</p><p class="skill-level">Web App / API Server</p></div>
-  </div>
-</section>
 <section id="works">
   <p class="section-label">Works</p>
+
+  <h2 class="work-group">本番で動いているもの</h2>
+  <p class="work-group-sub">いま実際に公開・稼働しているサービスです。</p>
   <div class="works-grid">
     <div class="work-card">
       <p class="work-num">01</p>
-      <h3 class="work-title">Web Site Development</h3>
-      <p class="work-desc">GitHub Pagesを活用したWebサイト構築。DifyチャットボットをAPIで統合し、動的なAI連携を実装。</p>
-      <div class="work-tags"><span class="work-tag">HTML/CSS</span><span class="work-tag">Dify</span><span class="work-tag">GitHub Pages</span></div>
+      <h3 class="work-title">BITANE（美種）</h3>
+      <p class="work-desc">美容と健康を6つのカテゴリにまとめ、限られた予算と時間で「今月やること」を決めるアプリ。生体年齢を当てるのではなく、打ち手の優先順位を提案します。使ってはいけない表現はテストで機械的に検査。</p>
+      <div class="work-tags"><span class="work-tag">Cloudflare Workers</span><span class="work-tag">Hono</span><span class="work-tag">D1</span><span class="work-tag">Neon Auth</span><span class="work-tag">Stripe</span><span class="work-tag">Claude API</span></div>
+      <a href="https://bitane.tomu-ai.dev" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
     </div>
     <div class="work-card">
       <p class="work-num">02</p>
-      <h3 class="work-title">API Monitoring Bot</h3>
-      <p class="work-desc">外部APIを監視し、新着データを自動取得・AI要約・翻訳・通知まで一貫処理するPython Bot。</p>
-      <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">OpenAI API</span><span class="work-tag">Termux</span></div>
+      <h3 class="work-title">野のもの</h3>
+      <p class="work-desc">米・野菜・キノコを直接届ける農作物の直販ショップ。商品管理・在庫・注文・入金確認メールまで1つの Worker で。入金まで日数が空く支払い方法でも売り越さない在庫の押さえ方にしています。</p>
+      <div class="work-tags"><span class="work-tag">Cloudflare Workers</span><span class="work-tag">Hono</span><span class="work-tag">Neon</span><span class="work-tag">R2</span><span class="work-tag">Stripe</span><span class="work-tag">Resend</span></div>
+      <a href="https://nonomono-shop.tomu-ai.dev" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
     </div>
     <div class="work-card">
       <p class="work-num">03</p>
-      <h3 class="work-title">SVG Auto Generator</h3>
-      <p class="work-desc">AIと協働し、幾何学図形・神聖幾何学・放射構造のSVGを自動生成するシステム。タスクキュー型で管理。</p>
-      <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">SVG</span><span class="work-tag">AI Agent</span></div>
+      <h3 class="work-title">農業収支ノート</h3>
+      <p class="work-desc">確定申告の「収支内訳書（農業所得用）」と同じ並びで集計できる、個人農家向けの記帳アプリ。スマホから片手で記帳でき、オフラインでも保存。減価償却や家事按分も自動計算します。</p>
+      <div class="work-tags"><span class="work-tag">PWA</span><span class="work-tag">IndexedDB</span><span class="work-tag">Cloudflare Workers</span><span class="work-tag">D1</span><span class="work-tag">R2</span><span class="work-tag">Playwright</span></div>
+      <a href="https://nougyo.tomu-ai.dev" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
     </div>
     <div class="work-card">
       <p class="work-num">04</p>
-      <h3 class="work-title">AI Agent System</h3>
-      <p class="work-desc">タスク受付・実行・自動処理を行う疑似エージェント構造をPythonで実装。キュー投入による非同期処理。</p>
-      <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">agentd.py</span><span class="work-tag">Automation</span></div>
+      <h3 class="work-title">Colloion</h3>
+      <p class="work-desc">コロイド・イオン溶液の電解調製を記録・計算する、趣味実験のためのラボノート。作業場でもオフラインで動き、ログインすれば端末どうしで記録を同期できます。</p>
+      <div class="work-tags"><span class="work-tag">React</span><span class="work-tag">Vite</span><span class="work-tag">Cloudflare Workers</span><span class="work-tag">D1</span><span class="work-tag">IndexedDB</span></div>
+      <a href="https://colloion.tomu-ai.dev" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
+      <a href="https://github.com/tomu-ai963/colloion" target="_blank" rel="noopener" class="work-link">VIEW ON GITHUB →</a>
     </div>
     <div class="work-card">
       <p class="work-num">05</p>
-      <h3 class="work-title">AI Career Coach</h3>
-      <p class="work-desc">年収600万フリーランスAIエンジニアを目標に設計した、自分専用のAIキャリアコーチ。RAGを活用し、目標・スキル・市場を整理して次の一手を提示する。</p>
-      <div class="work-tags"><span class="work-tag">Dify</span><span class="work-tag">RAG</span><span class="work-tag">AI Coach</span></div>
-      <a href="https://udify.app/chat/zmpa7Fcy1pmE2p4C" target="_blank" style="display:inline-block;margin-top:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">OPEN DEMO →</a>
+      <h3 class="work-title">Pollenia</h3>
+      <p class="work-desc">植物の交配・育種の記録を管理して共有するアプリ。系統の記録が、育てた株を手放すときの信頼になることを目指しています。</p>
+      <div class="work-tags"><span class="work-tag">Cloudflare Workers</span><span class="work-tag">Neon</span><span class="work-tag">Hyperdrive</span><span class="work-tag">R2</span><span class="work-tag">Resend</span></div>
+      <a href="https://pollenia.tomu-ai.dev" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
+      <a href="https://github.com/tomu-ai963/pollenia" target="_blank" rel="noopener" class="work-link">VIEW ON GITHUB →</a>
     </div>
     <div class="work-card">
       <p class="work-num">06</p>
-      <h3 class="work-title">Moltbook Watcher</h3>
-      <p class="work-desc">Moltbook APIを定期ポーリングし、新着投稿をAIが自動分析・重要度スコアリングするリアルタイム監視ダッシュボード。スマホブラウザから操作可能なWeb UIを実装。</p>
-      <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Flask</span><span class="work-tag">OpenAI API</span><span class="work-tag">Termux</span></div>
-      <a href="https://github.com/tomu-ai963/moltbook-watcher" target="_blank" style="display:inline-block;margin-top:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">VIEW ON GITHUB →</a>
+      <h3 class="work-title">とむSYSTEM</h3>
+      <p class="work-desc">日常のちょっとした場面に特化した AI ミニアプリ集。褒め褒め鏡・昼飯ルーレット・爆速メール返信・資格試験クイズなど、プランごとに使えるアプリが増えていきます。</p>
+      <div class="work-tags"><span class="work-tag">Cloudflare Workers</span><span class="work-tag">GitHub Pages</span><span class="work-tag">Claude API</span><span class="work-tag">Stripe</span></div>
+      <a href="https://tomu-ai963.github.io/tomu-system/" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
+      <a href="https://github.com/tomu-ai963/tomu-system" target="_blank" rel="noopener" class="work-link">VIEW ON GITHUB →</a>
     </div>
     <div class="work-card">
       <p class="work-num">07</p>
-      <h3 class="work-title">Decision Partner</h3>
-      <p class="work-desc">聖幾何学（マカバ）のビジュアルと共に、迷いをYES/NOで決断するWebツール。直感と論理を融合させた思考支援の実験場。</p>
-      <div class="work-tags"><span class="work-tag">HTML</span><span class="work-tag">JavaScript</span><span class="work-tag">Sacred Geometry</span></div>
-      <a href="https://tomu-ai963.github.io/decision-partner/" target="_blank" style="display:inline-block;margin-top:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">VIEW LIVE →</a>
+      <h3 class="work-title">とむMYSTIC</h3>
+      <p class="work-desc">星読み・数秘術・タロット・前世診断など30本以上の AI スピリチュアルアプリ。日本の神秘的な世界観と AI を合わせた実験場です。無料版を公開中（有料プランは準備中）。</p>
+      <div class="work-tags"><span class="work-tag">Claude API</span><span class="work-tag">Cloudflare Workers</span><span class="work-tag">GitHub Pages</span></div>
+      <a href="https://tomu-ai963.github.io/tomu-mystic/" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
     </div>
     <div class="work-card">
       <p class="work-num">08</p>
-      <h3 class="work-title">LLM Orchestrator</h3>
-      <p class="work-desc">Claude・ChatGPT・Geminiの3つのAIに共有コンテキストを持たせ、Termuxから一括操作できるCLIツール。council・review・askなどのコマンドで、複数AIの視点を束ねたマルチAI運用を実現。</p>
-      <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Multi-AI</span><span class="work-tag">Termux</span></div>
-      <a href="https://github.com/tomu-ai963/llm-orchestrator" target="_blank" style="display:inline-block;margin-top:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">VIEW ON GITHUB →</a>
+      <h3 class="work-title">IPO Alert Bot</h3>
+      <p class="work-desc">SEC EDGAR を監視して IPO 申請（S-1 書類）を自動で見つけ、Discord に通知する Bot。毎日の定時レポート付きで、Railway 上で24時間動いています。</p>
+      <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">SEC EDGAR API</span><span class="work-tag">Discord</span><span class="work-tag">Railway</span></div>
     </div>
+  </div>
+
+  <h2 class="work-group">技術を見せるもの</h2>
+  <p class="work-group-sub">コードを公開している、作り込みの深いものです。</p>
+  <div class="works-grid">
     <div class="work-card">
       <p class="work-num">09</p>
-      <h3 class="work-title">Marketing Agent</h3>
-      <p class="work-desc">商品・ターゲット・媒体・戦略方向性を設定するだけで、キャッチコピー・コンテンツアイデア・訴求ポイントを自動生成するAIマーケティングツール。とむSYSTEM Standardプランとして提供。</p>
-      <div class="work-tags"><span class="work-tag">JavaScript</span><span class="work-tag">Claude API</span><span class="work-tag">Cloudflare Workers</span><span class="work-tag">とむSYSTEM</span></div>
-      <a href="https://tomu-ai963.github.io/tomu-system/" target="_blank" style="display:inline-block;margin-top:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">VIEW LIVE →</a>
+      <h3 class="work-title">workers-auth</h3>
+      <p class="work-desc">自分のプロダクト間で使い回すための、Cloudflare Workers 向け認証ライブラリ。サーバー側がすべての状態を持ち、クライアントは薄く保つ設計。セッション保存・本人確認・CSRF 対策を層に分け、実行時の依存はゼロ。</p>
+      <div class="work-tags"><span class="work-tag">TypeScript</span><span class="work-tag">Hono</span><span class="work-tag">Web Crypto</span><span class="work-tag">Vitest</span></div>
+      <a href="https://github.com/tomu-ai963/workers-auth" target="_blank" rel="noopener" class="work-link">VIEW ON GITHUB →</a>
     </div>
     <div class="work-card">
       <p class="work-num">10</p>
-      <h3 class="work-title">IPO Alert Bot</h3>
-      <p class="work-desc">SEC EDGAR APIをリアルタイム監視し、IPO申請（S-1書類）を自動検知するbotシステム。Discord Webhook通知・毎日定時レポート機能を実装し、Railwayで24時間自動稼働。GitHub pushによるCI/CDパイプラインも構築。</p>
-      <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">SEC EDGAR API</span><span class="work-tag">Discord</span><span class="work-tag">Railway</span></div>
+      <h3 class="work-title">CELESTIA</h3>
+      <p class="work-desc">生まれた瞬間の空を 3D で再構成する天文ビューア。12天体の位置を自前で計算し、NASA JPL Horizons と照らし合わせて検証。占星術のサインと実際の星座のズレも見えます。</p>
+      <div class="work-tags"><span class="work-tag">JavaScript</span><span class="work-tag">three.js</span><span class="work-tag">天体計算</span></div>
+      <a href="https://tomu-ai963.github.io/celestia/" target="_blank" rel="noopener" class="work-link">VIEW LIVE →</a>
+      <a href="https://github.com/tomu-ai963/celestia" target="_blank" rel="noopener" class="work-link">VIEW ON GITHUB →</a>
     </div>
     <div class="work-card">
       <p class="work-num">11</p>
-      <h3 class="work-title">とむSYSTEM</h3>
-      <p class="work-desc">日常のちょっとした場面に特化したAIマイクロアプリを、ひとつのサブスクリプションで提供するWebサービス。褒め褒め鏡・昼飯ルーレット・爆速メール返信など、Light / Standard / Fullの3プランで順次拡充中。Cloudflare Workers × GitHub Pagesのサーバーレス構成にStripe課金を統合。</p>
-      <div class="work-tags"><span class="work-tag">HTML/CSS/JS</span><span class="work-tag">Cloudflare Workers</span><span class="work-tag">Stripe</span><span class="work-tag">GitHub Pages</span></div>
-      <a href="https://tomu-ai963.github.io/tomu-system/" target="_blank" style="display:inline-block;margin-top:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">VIEW LIVE →</a>
-      <a href="https://github.com/tomu-ai963/tomu-system" target="_blank" style="display:inline-block;margin-top:10px;margin-left:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">VIEW ON GITHUB →</a>
+      <h3 class="work-title">KeyNest</h3>
+      <p class="work-desc">API キーを OS の資格情報ストアに置く、完全ローカルのキー管理デスクトップアプリ。画面にはマスクした値しか出さず、クラウドにもテレメトリにも送りません。</p>
+      <div class="work-tags"><span class="work-tag">Rust</span><span class="work-tag">Tauri</span><span class="work-tag">SQLite</span></div>
+      <a href="https://github.com/tomu-ai963/keynest" target="_blank" rel="noopener" class="work-link">VIEW ON GITHUB →</a>
+    </div>
+  </div>
+
+  <h2 class="work-group">小さな道具</h2>
+  <p class="work-group-sub">ひとつの困りごとのために作った、単機能のアプリです。</p>
+  <ul class="tool-list">
+    <li class="tool-item"><a href="https://github.com/tomu-ai963/chlorine-log" target="_blank" rel="noopener">残留塩素 検査記録</a><p>集落の簡易水道の毎日の検査を、紙の様式と同じ表で入力して月ごとにメールで提出。</p></li>
+    <li class="tool-item"><a href="https://tomu-ai963.github.io/kunkunshi-player/" target="_blank" rel="noopener">工工四プレイヤー</a><p>沖縄三線の楽譜（工工四）を書くと音が鳴る。勘所をタップして演奏も。</p></li>
+    <li class="tool-item"><a href="https://tomu-ai963.github.io/bouon-zairyo/" target="_blank" rel="noopener">防音室の材料帳</a><p>部屋の寸法から材料の数・重さ・値段と床の荷重を計算。</p></li>
+    <li class="tool-item"><a href="https://tomu-ai963.github.io/binaural-beats/" target="_blank" rel="noopener">Binaural Beats</a><p>左右の耳に違う周波数を流すバイノーラルビートの PWA。</p></li>
+    <li class="tool-item"><a href="https://github.com/tomu-ai963/llm-orchestrator" target="_blank" rel="noopener">LLM Orchestrator</a><p>Termux から複数の AI に同じ文脈で質問する CLI。</p></li>
+    <li class="tool-item"><a href="https://github.com/tomu-ai963/moltbook-watcher" target="_blank" rel="noopener">Moltbook Watcher</a><p>新着投稿を定期取得して AI で分析するダッシュボード。</p></li>
+  </ul>
+</section>
+<section id="services">
+  <p class="section-label">Services</p>
+  <p class="services-lead">占い・スピリチュアル系の<strong>世界観サイト</strong>と、<strong>暦や占術の計算</strong>、<strong>AI 案内チャット</strong>の制作をお受けしています。AI チャットは「何を言わせないか」まで設計し、断定的な鑑定や健康・お金の約束をしないように作ります。</p>
+  <div class="works-grid">
+    <div class="work-card">
+      <h3 class="work-title">世界観サイト制作</h3>
+      <p class="price">50,000<small>円〜</small></p>
+      <p class="work-desc">トップ・プロフィール・メニュー・お問い合わせまでの小さなサイト。スマホ対応・独自ドメインでの公開まで。</p>
     </div>
     <div class="work-card">
-      <p class="work-num">12</p>
-      <h3 class="work-title">とむMYSTIC</h3>
-      <p class="work-desc">星・数・魂が紡ぐ、AIスピリチュアルアプリ群。星読み・数秘術・タロット・前世診断・チャクラ診断など30本以上のアプリをひとつのサブスクで提供。日本の神秘的世界観とAIを融合させた「Japanese Mysticism × AI」の実験場。</p>
-      <div class="work-tags"><span class="work-tag">Claude API</span><span class="work-tag">Cloudflare Workers</span><span class="work-tag">Stripe</span><span class="work-tag">GitHub Pages</span></div>
-      <a href="https://tomu-ai963.github.io/tomu-mystic/" target="_blank" style="display:inline-block;margin-top:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);">VIEW LIVE →</a>
+      <h3 class="work-title">暦・占術の計算機能</h3>
+      <p class="price">10,000<small>円〜</small></p>
+      <p class="work-desc">生年月日から数字やサインを出す計算（マヤ暦の KIN、数秘術など）をサイトに組み込みます。</p>
     </div>
+    <div class="work-card">
+      <h3 class="work-title">AI 案内チャット</h3>
+      <p class="price">50,000<small>円〜</small></p>
+      <p class="work-desc">サイトの世界観に合わせた案内役のチャット。言わせないことの設計と、使いすぎを防ぐ回数制限込み。</p>
+    </div>
+    <div class="work-card">
+      <h3 class="work-title">運用・保守</h3>
+      <p class="price">3,000<small>円〜 / 月</small></p>
+      <p class="work-desc">公開後の小さな修正と稼働の見守り。AI チャットの利用料（API 代）は実費でお願いしています。</p>
+    </div>
+  </div>
+  <p class="services-note">
+    金額は目安です。内容をうかがってからお見積もりします。<br>
+    制作見本: 架空のマヤ暦アドバイザー「星見ひかり」のサイト（今日の KIN・KIN 計算・AI 案内役のチャット）<br>
+    <a href="https://maya-sample.inverted-triangle-leef.workers.dev/" target="_blank" rel="noopener" class="work-link">VIEW SAMPLE →</a>
+  </p>
+</section>
+<section id="skills">
+  <p class="section-label">Skills</p>
+  <div class="skills-grid">
+    <div class="skill-item"><p class="skill-name">TypeScript</p><p class="skill-level">Hono / React / Vite</p></div>
+    <div class="skill-item"><p class="skill-name">Cloudflare</p><p class="skill-level">Workers / D1 / KV / R2 / Queues</p></div>
+    <div class="skill-item"><p class="skill-name">Postgres / Neon</p><p class="skill-level">pgvector / Hyperdrive</p></div>
+    <div class="skill-item"><p class="skill-name">Stripe</p><p class="skill-level">Checkout / Subscription</p></div>
+    <div class="skill-item"><p class="skill-name">Claude API</p><p class="skill-level">RAG / Structured Output</p></div>
+    <div class="skill-item"><p class="skill-name">Testing</p><p class="skill-level">Vitest / Playwright / Semgrep</p></div>
+    <div class="skill-item"><p class="skill-name">Rust</p><p class="skill-level">Tauri Desktop App</p></div>
+    <div class="skill-item"><p class="skill-name">Python</p><p class="skill-level">Bot / Automation</p></div>
   </div>
 </section>
 <section id="about">
   <p class="section-label">About</p>
   <div class="about-inner">
     <div class="about-text">
-      <p><strong>AIをインフラとして使う</strong>開発者。コードを書くだけでなく、AIを設計・実行パートナーとして組み込んだシステムを独学で構築してきた。</p>
-      <p>スマートフォン1台のTermux環境からスタートし、Python・OpenAI API・Go・Difyを組み合わせたBotや自動化ツールを実装。</p>
-      <p>現在は<strong>フリーランスAIエンジニア</strong>として活動準備中。AIアプリ開発・Bot構築・自動化設計の案件に対応できる。</p>
+      <p>身近な「困った」を Web アプリにして、本番で動かし続ける<strong>個人開発者</strong>。農家の帳簿、集落の水道検査、農作物の直販、趣味の実験ノートまで、使う人のすぐ近くにある問題から作っています。</p>
+      <p>スマートフォン1台の Termux 環境から始めて、いまは Cloudflare Workers を中心に、設計・実装・テスト・運用まで一人で回しています。</p>
+      <p>AI はコードを書く相棒。任せるぶん、秘密情報の扱いや権限の設計で事故を起こさない仕組みづくりを大事にしています。</p>
     </div>
     <div class="about-stats">
-      <div class="stat-item"><p class="stat-num">12+</p><p class="stat-label">Projects</p></div>
-      <div class="stat-item"><p class="stat-num">8+</p><p class="stat-label">Skills</p></div>
-      <div class="stat-item"><p class="stat-num">AI</p><p class="stat-label">First Approach</p></div>
-      <div class="stat-item"><p class="stat-num">365</p><p class="stat-label">Days Active</p></div>
+      <div class="stat-item"><p class="stat-num">8</p><p class="stat-label">Live Services</p></div>
+      <div class="stat-item"><p class="stat-num">40+</p><p class="stat-label">Public Repos</p></div>
+      <div class="stat-item"><p class="stat-num">Edge</p><p class="stat-label">Cloudflare First</p></div>
+      <div class="stat-item"><p class="stat-num">Solo</p><p class="stat-label">Design to Ops</p></div>
     </div>
   </div>
 </section>
 <section id="contact">
   <h2 class="contact-heading">Let's build<br><span>something.</span></h2>
-  <p class="contact-sub">AIエンジニアリングに関するご相談はXからどうぞ</p>
-  <a href="https://x.com/tomu_ai_dev" target="_blank" class="contact-link">X @tomu_ai_dev</a>
+  <p class="contact-sub">制作のご相談・お見積もりは X の DM からどうぞ</p>
+  <a href="https://x.com/tomu_ai_dev" target="_blank" rel="noopener" class="contact-link">X @tomu_ai_dev</a>
+  <!-- TODO: Bluesky（開発日記）と note のリンクを足す。ハンドルと URL が決まったら contact-sub の下に並べる -->
 </section>
 <footer>
   <span>© 2026 とむ</span>
-  <span>AI Engineer · Freelance</span>
+  <span>Indie Developer · tomu-ai.dev</span>
 </footer>
 <script>
   const cursor = document.getElementById('cursor');
@@ -268,7 +350,7 @@
       if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.skill-item, .work-card, .stat-item').forEach(el => {
+  document.querySelectorAll('.skill-item, .work-card, .stat-item, .tool-item').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
